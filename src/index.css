@@ -1,0 +1,152 @@
+@import "tailwindcss";
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap'); */
+
+:root {
+  --bg-main: #f8fafc;
+  /* Slate-50 */
+  --bg-panel: #ffffff;
+  --bg-item: #f1f5f9;
+  /* Slate-100 */
+  --bg-input: #ffffff;
+  --border-main: rgba(226, 232, 240, 0.8);
+  /* Slate-200 */
+  --text-main: #475569;
+  /* Slate-600 */
+  --text-muted: #64748b;
+  /* Slate-500 */
+  --text-bright: #0f172a;
+  /* Slate-900 */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(226, 232, 240, 0.6);
+  --scrollbar-thumb: #cbd5e1;
+  --grid-color: rgba(148, 163, 184, 0.08);
+  --panel-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  --btn-glow: none;
+  --pulse-color: transparent;
+}
+
+.dark {
+  --bg-main: #0b1121;
+  --bg-panel: #111827;
+  --bg-item: #1f2937;
+  --bg-input: #161e31;
+  --border-main: rgba(31, 41, 55, 0.8);
+  --text-main: #94a3b8;
+  --text-muted: #64748b;
+  --text-bright: #ffffff;
+  --glass-bg: rgba(17, 24, 39, 0.6);
+  --glass-border: rgba(31, 41, 55, 0.8);
+  --scrollbar-thumb: #1f2937;
+  --grid-color: #1e293b;
+  --panel-shadow: none;
+  --btn-glow: 0 0 20px rgba(37, 99, 235, 0.4);
+  --pulse-color: rgba(37, 99, 235, 0.15);
+}
+
+@theme {
+  --font-sans: 'Inter', 'sans-serif';
+
+  --color-navy-900: var(--bg-main);
+  --color-navy-800: var(--bg-panel);
+  --color-navy-700: var(--bg-item);
+  --color-navy-600: var(--bg-input);
+  --color-navy-500: #1a2333;
+
+  --color-accent-blue: #2563eb;
+  --color-accent-green: #10b981;
+  --color-accent-orange: #f59e0b;
+  --color-accent-red: #ef4444;
+
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-text-bright: var(--text-bright);
+  --color-border-main: var(--border-main);
+}
+
+html {
+  height: 100%;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background-color: var(--bg-main);
+}
+
+body {
+  height: 100%;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  color: var(--text-main);
+}
+
+#root {
+  height: 100%;
+}
+
+::-webkit-scrollbar {
+  @apply w-1.5;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  @apply rounded-full;
+}
+
+.glass-panel {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--panel-shadow);
+  @apply backdrop-blur-md transition-all duration-300;
+}
+
+.dark .glass-panel {
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+}
+
+.feature-btn {
+  @apply transition-all duration-300;
+  box-shadow: var(--btn-glow);
+}
+
+.feature-btn:hover {
+  transform: translateY(-1px);
+}
+
+.nav-item {
+  @apply flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-200;
+}
+
+.nav-item-active {
+  @apply bg-blue-600/5 dark:bg-blue-600/10 border-l-4 border-blue-500;
+  color: var(--text-bright);
+}
+
+.nav-item-inactive {
+  color: var(--text-muted);
+  @apply hover:bg-slate-200/50 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-blue-400;
+}
+
+.bg-grid-pattern {
+  background-image: radial-gradient(circle, var(--grid-color) 1px, transparent 1px);
+}
+
+/* Hide native browser date/time picker icons to prevent overlap with custom icons */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-inner-spin-button,
+input[type="date"]::-webkit-clear-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+/* Ensure date inputs have enough padding for custom icons */
+input[type="date"] {
+  position: relative;
+}
